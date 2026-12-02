@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -140,49 +141,59 @@ public class PlayerMovement : MonoBehaviour
     {
         canDash = false;
         isDashing = true;
-        int xr = 0;
-        int yr = 0;
+        //int xr = 0;
+        //int yr = 0;
         float originalGravity = rb.gravityScale;
         rb.gravityScale = 0f;
-        if(direction.rotation == 0)
-        {
-            xr = 1;
-            yr = 0;
-        }
-        else if(0 < direction.rotation && direction.rotation < 90 )
-        {
-            xr = 1;
-            yr = 1;
-        }
-        else if(direction.rotation == 90)
-        {
-            xr = 0;
-            yr = 1;
-        } else if(90 < direction.rotation && direction.rotation < 180)
-        {
-            xr = -1;
-            yr = 1;
-        } else if(direction.rotation == 180)
-        {
-            xr = -1;
-            yr = 0;
-        } else if (-180 < direction.rotation && direction.rotation < -90)
-        {
-            xr = -1;
-            yr = -1;
-        }
-        else if (direction.rotation == -90)
-        {
-            xr = 0;
-            yr = -1;
-        }
-        else if (-90 < direction.rotation && direction.rotation < 0)
-        {
-            xr = 1;
-            yr = -1;
-        }
 
-        rb.linearVelocity = new Vector2(transform.localScale.x * dashingPower * xr, transform.localScale.y * dashingPower * yr);
+        float angle = direction.transform.rotation.eulerAngles.z;
+        Vector2 dir = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
+
+        //if (direction.rotation == 0)
+        //{
+        //    xr = 1;
+        //    yr = 0;
+        //}
+        //else if (0 < direction.rotation && direction.rotation < 90)
+        //{
+        //    xr = 1;
+        //    yr = 1;
+        //}
+        //else if (direction.rotation == 90)
+        //{
+        //    xr = 0;
+        //    yr = 1;
+        //}
+        //else if (90 < direction.rotation && direction.rotation < 180)
+        //{
+        //    xr = -1;
+        //    yr = 1;
+        //}
+        //else if (direction.rotation == 180)
+        //{
+        //    xr = -1;
+        //    yr = 0;
+        //}
+        //else if (-180 < direction.rotation && direction.rotation < -90)
+        //{
+        //    xr = -1;
+        //    yr = -1;
+        //}
+        //else if (direction.rotation == -90)
+        //{
+        //    xr = 0; 
+        //    yr = -1;
+        //}
+        //else if (-90 < direction.rotation && direction.rotation < 0)
+        //{
+        //    xr = 1;
+        //    yr = -1;
+        //}
+
+        //rb.linearVelocity += transform.localScale * dashin  wdgPower * dir;
+        Debug.Log(angle);
+        Debug.Log(dir);
+        rb.linearVelocity = new Vector2(transform.localScale.x * dashingPower * dir.x, transform.localScale.y * dashingPower * dir.y);
         yield return new WaitForSeconds(dashingTime);
         rb.gravityScale = originalGravity;
         isDashing = false;
