@@ -7,6 +7,7 @@ TagManager:
   - Platform
   - Enemy
   - QuestNPC
+  - Props
   layers:
   - Default
   - TransparentFX
@@ -41,8 +42,20 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Background
+    uniqueID: 3211640969
+    locked: 0
+  - name: Background Large
+    uniqueID: 4063637809
+    locked: 0
+  - name: Background Props
+    uniqueID: 2683083797
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Foreground
+    uniqueID: 1400075155
     locked: 0
   m_RenderingLayers:
   - Default
