@@ -7775,7 +7775,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 118048477}
         m_TargetAssemblyTypeName: LevelUIController, Assembly-CSharp
         m_MethodName: ReturnToMenu
         m_Mode: 5
