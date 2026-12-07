@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 
@@ -10,7 +11,6 @@ public class NPCQuests : MonoBehaviour
     private bool displayingText;
     public bool quest1Complete = false;
     public bool quest2Complete = false;
-    public bool dashUnlocked = false;
 
     public GameObject questTextObject;
     public TextMeshProUGUI questText;
@@ -36,18 +36,18 @@ public class NPCQuests : MonoBehaviour
             }
             else
             {
-                if (quest1Complete)
-                {
-                    questTextObject.SetActive(true);
-                    displayingText = true;
-                    questText.text = "You collected my wonderful star!";
-                    StartCoroutine(ChangeTextRoutine());
-                }
-                else if (quest2Complete)
+                if (quest2Complete)
                 {
                     questTextObject.SetActive(true);
                     displayingText = true;
                     questText.text = "Oh wow you actually found them all...";
+                    StartCoroutine(ChangeTextRoutine());
+                }
+                else if (quest1Complete)
+                {
+                    questTextObject.SetActive(true);
+                    displayingText = true;
+                    questText.text = "You collected my wonderful star!";
                     StartCoroutine(ChangeTextRoutine());
                 }
                 else 
@@ -66,19 +66,8 @@ public class NPCQuests : MonoBehaviour
     // NPC LINES
     IEnumerator ChangeTextRoutine()
     {
-        if (quest1Complete) // 1 star found
+        if (quest2Complete) // 1 star found
         { 
-            yield return new WaitForSeconds(3f);
-            questText.text = "Yeah so you can hold LMB to activate wavedash";
-            yield return new WaitForSeconds(3f);
-            questText.text = "And then rotate in the direction you wanna dash before releasing";
-            yield return new WaitForSeconds(4f);
-            questText.text = "Okay now go find four more of my stars and bring them back please.";
-            yield return new WaitForSeconds(4f);
-            questText.text = "";
-        }
-        else if (quest2Complete) // All 5 stars found
-        {
             yield return new WaitForSeconds(3f);
             questText.text = "Thanks so much for the help!!";
             yield return new WaitForSeconds(3f);
@@ -86,6 +75,19 @@ public class NPCQuests : MonoBehaviour
             yield return new WaitForSeconds(3f);
             questText.text = "Congrats!!";
             yield return new WaitForSeconds(2f);
+            questText.text = "";
+            yield return new WaitForSeconds(2f);
+            SceneManager.LoadScene("Win");
+        }
+        else if (quest1Complete) // All 5 stars found
+        {
+            yield return new WaitForSeconds(3f);
+            questText.text = "Yeah so you can hold LMB to activate wavedash";
+            yield return new WaitForSeconds(3f);
+            questText.text = "And then rotate in the direction you wanna dash before releasing";
+            yield return new WaitForSeconds(4f);
+            questText.text = "Okay now go find four more of my stars and bring them back please.";
+            yield return new WaitForSeconds(4f);
             questText.text = "";
         }
         else // Quest 1 or 2 not yet complete - No stars found

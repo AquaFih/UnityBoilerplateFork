@@ -4,7 +4,12 @@ using UnityEngine.SceneManagement;
 
 public class LevelUIController : MonoBehaviour
 {
-    public int lives;
+    public TextMeshProUGUI countText;
+
+    void Update()
+    {
+        countText.text = "Star Count: " + Collectible.collectibleCount.ToString();
+    }
 
     public void ReturnToMenu(string sceneName)
     {
@@ -18,15 +23,5 @@ public class LevelUIController : MonoBehaviour
         #else
                     Application.Quit();
         #endif
-    }
-
-    public void Kill()
-    {
-        lives--;
-        if (lives == 0)
-        {
-            SceneManager.LoadScene("GameOver");
-        }
-
     }
 }

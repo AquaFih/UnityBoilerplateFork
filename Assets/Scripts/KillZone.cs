@@ -9,7 +9,6 @@ public class KillZone : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             var controller = FindAnyObjectByType<LevelUIController>();
-            controller.Kill();
             other.transform.position = RespawnPoint.position;
         }
     }
