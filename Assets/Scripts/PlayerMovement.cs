@@ -14,6 +14,9 @@ public class PlayerMovement : MonoBehaviour
 
     public bool canInteract;
 
+    // Wavedash can't be unlocked until after the first quest
+    public NPCQuests NPC;
+
     //variables for the WaveDash
     private Vector2 moveInput;
     private bool canDash = false;
@@ -39,7 +42,6 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
         if (isDashing)
         {
             return;

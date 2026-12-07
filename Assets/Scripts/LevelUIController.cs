@@ -5,20 +5,6 @@ using UnityEngine.SceneManagement;
 public class LevelUIController : MonoBehaviour
 {
     public int lives;
-    public int score;
-    public float totalTime;
-    public TextMeshProUGUI livesLabel;
-    public TextMeshProUGUI scoreLabel;
-    public TextMeshProUGUI timeLabel;
-
-    void Update()
-    {
-        totalTime += Time.deltaTime;
-
-       // livesLabel.text = "Lives: " + lives;
-       // scoreLabel.text = "Score: " + score;
-       // timeLabel.text = "Time: " + totalTime.ToString(format: "0.0") + "s";
-    }
 
     public void ReturnToMenu(string sceneName)
     {
@@ -43,15 +29,4 @@ public class LevelUIController : MonoBehaviour
         }
 
     }
-
-    public void Collect()
-    {
-        score++;
-        if (score == 3)
-        {
-            SceneManager.LoadScene("Win");
-        }
-    }
-
-    
 }

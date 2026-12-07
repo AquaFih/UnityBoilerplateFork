@@ -8,7 +8,10 @@ public class NPCQuests : MonoBehaviour
 {
     private bool playerInRange;
     private bool displayingText;
-    public bool questComplete = false;
+    public bool quest1Complete = false;
+    public bool quest2Complete = false;
+    public bool dashUnlocked = false;
+
     public GameObject questTextObject;
     public TextMeshProUGUI questText;
     public GameObject collectible;
@@ -33,20 +36,27 @@ public class NPCQuests : MonoBehaviour
             }
             else
             {
-                if (!questComplete)
+                if (quest1Complete)
+                {
+                    questTextObject.SetActive(true);
+                    displayingText = true;
+                    questText.text = "You collected my wonderful star!";
+                    StartCoroutine(ChangeTextRoutine());
+                }
+                else if (quest2Complete)
+                {
+                    questTextObject.SetActive(true);
+                    displayingText = true;
+                    questText.text = "Oh wow you actually found them all...";
+                    StartCoroutine(ChangeTextRoutine());
+                }
+                else 
                 {
                     questTextObject.SetActive(true);
                     displayingText = true;
                     collectible.SetActive(true);
                     questText.text = "Hi I'm John."; // first text
                     StartCoroutine(ChangeTextRoutine()); // finishes the text in coroutine
-                } 
-                else 
-                {
-                    questTextObject.SetActive(true);
-                    displayingText = true;
-                    questText.text = "You collected my wonderful star!";
-                    StartCoroutine(ChangeTextRoutine());
                 }
             }
             
@@ -56,23 +66,32 @@ public class NPCQuests : MonoBehaviour
     // NPC LINES
     IEnumerator ChangeTextRoutine()
     {
-        if (!questComplete)
-        {
-            // Wait for 1 second
-            yield return new WaitForSeconds(1.5f);
-            questText.text = "Go find my star and I'll show you a cool trick.";
-            yield return new WaitForSeconds(3f);
-            questText.text = "";
-        }
-        else
-        {
-            // Wait for 1 second
+        if (quest1Complete) // 1 star found
+        { 
             yield return new WaitForSeconds(3f);
             questText.text = "Yeah so you can hold LMB to activate wavedash";
             yield return new WaitForSeconds(3f);
             questText.text = "And then rotate in the direction you wanna dash before releasing";
             yield return new WaitForSeconds(4f);
-            questText.text = "Okay go use the ability. Bye now";
+            questText.text = "Okay now go find four more of my stars and bring them back please.";
+            yield return new WaitForSeconds(4f);
+            questText.text = "";
+        }
+        else if (quest2Complete) // All 5 stars found
+        {
+            yield return new WaitForSeconds(3f);
+            questText.text = "Thanks so much for the help!!";
+            yield return new WaitForSeconds(3f);
+            questText.text = "You just like completed the game and stuff..";
+            yield return new WaitForSeconds(3f);
+            questText.text = "Congrats!!";
+            yield return new WaitForSeconds(2f);
+            questText.text = "";
+        }
+        else // Quest 1 or 2 not yet complete - No stars found
+        {
+            yield return new WaitForSeconds(1.5f);
+            questText.text = "Go find one of my stars around the map and I'll show you a cool trick!";
             yield return new WaitForSeconds(3f);
             questText.text = "";
         }
