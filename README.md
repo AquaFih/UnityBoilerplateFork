@@ -37,3 +37,16 @@ TBD
 - **Could** - Items that we theoretically could implement but aren't necessary
     - Update music
     - Fix mismatched sprite ratios
+
+<br>
+
+## Release Notes (Nov. 11th, 2026): 
+- **Includes:**
+    - A player that can jump onto platforms
+    - Simple version of the wavedash mechanic
+    - Very rough version of the quest
+ - **Missing:**
+    - More developed quest and interaction with NPC
+    - Fully functional wavedash mechanic
+- **Known Bugs:**
+    - Player gets stuck on tilemaps
