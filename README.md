@@ -22,14 +22,14 @@ TBD
 
 <br>
 
-## Scope List:  
+## Scope List (As of Proof of Concept Submission):  
 - **Must** - Items that need to be done for the game to function
-    - A functional quest system
-    - Working abilities such as wave dash
-    - Sprites for objects and characters
-    - Fix wavedash ability
-    - Fix players getting stuck on platforms
-    - Add more to levels
+    - [Partially passed] A functional quest system
+    - [Passed] Working abilities such as wave dash
+    - [Passed] Sprites for objects and characters
+    - [Partially passed] Fix wavedash ability
+    - [Failed] Fix players getting stuck on platforms
+    - [Passed] Add more to levels
 - **Should** - Expected items but don't need to be done
     - Updated backgrounds/visuals
     - Change the way movement feels
