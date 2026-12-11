@@ -60,3 +60,10 @@ TBD
     - Fully functional wavedash mechanic
 - **Known Bugs:**
     - Player gets stuck on tilemaps
+ 
+## Release Notes (Nov. 20th, 2026): 
+- **Includes:**
+    - Expanded level
+    - More detailed quest
+    - Decorations to make the map more visually appealing
+    - A lot of the major bugs fixed from the testing session
