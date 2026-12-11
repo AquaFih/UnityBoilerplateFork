@@ -37,6 +37,16 @@ TBD
 - **Could** - Items that we theoretically could implement but aren't necessary
     - Update music
     - Fix mismatched sprite ratios
+  
+<br>
+
+## Biggest Project Risks:  
+1) Multiple levels/maps
+    - We may not be able to make the game have several levels due to time constraints, but if we can't we will simply scrap the idea and put more of our time/focus into the initial single level.
+2) Shaders/visual effects
+    - In order to really make the player understand you're underwater, we want to add shaders and visual effects. This is risky because we don't have any experience with post-processing or shaders, so if we can't make it work we'll attempt to add some sort of overlay/vignette/basic effect instead of a more complex shader.
+3) Multiple characters/complex quests
+    - Similar to the first risk, we want to add more characters and a more engaging quest by the end of the game, but if we can't make that work we will simply scrap it and work on expanding our single quest.
 
 <br>
 
